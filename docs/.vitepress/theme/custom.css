@@ -1,0 +1,843 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vp-c-brand: #3b82f6;
+  --vp-c-brand-light: #60a5fa;
+  --vp-c-brand-lighter: #93c5fd;
+  --vp-c-brand-dark: #2563eb;
+  --vp-c-brand-darker: #1d4ed8;
+}
+
+/* 自定义背景动画 */
+.hero-bg {
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 玻璃拟态效果 */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 发光效果 */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+}
+
+/* 悬停动画 */
+.hover-float:hover {
+  transform: translateY(-10px);
+  transition: transform 0.3s ease;
+}
+
+/* 代码块美化 */
+.language-css,
+.language-html,
+.language-javascript {
+  position: relative;
+}
+
+.language-css::before {
+  content: 'CSS';
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+  z-index: 1;
+}
+
+.language-html::before {
+  content: 'HTML';
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+  z-index: 1;
+}
+
+.language-javascript::before {
+  content: 'JS';
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+  z-index: 1;
+}
+
+/* VitePress 自定义样式覆盖 */
+.VPHero {
+  padding-top: 120px !important;
+  padding-bottom: 120px !important;
+}
+
+.VPHero .title {
+  font-size: 4rem !important;
+  font-weight: 900 !important;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.VPHero .description {
+  font-size: 1.25rem !important;
+  opacity: 0.8 !important;
+}
+
+/* 特色卡片样式 */
+.feature-card {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 1rem;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.feature-card:hover::before {
+  left: 100%;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .VPHero .title {
+    font-size: 2.5rem !important;
+  }
+  
+  .feature-card {
+    padding: 1.5rem;
+  }
+}
+
+/* 暗色主题适配 */
+.dark .feature-card {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* 暗色主题文字可读性修复 */
+.dark {
+  --vp-c-text-1: rgba(255, 255, 255, 0.9);
+  --vp-c-text-2: rgba(235, 235, 235, 0.8);
+  --vp-c-text-3: rgba(199, 199, 199, 0.65);
+  --vp-c-text-code: #c9d1d9;
+  --vp-c-bg: #0d1117;
+  --vp-c-bg-alt: #161b22;
+  --vp-c-bg-elv: #21262d;
+  --vp-c-bg-soft: #161b22;
+}
+
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: var(--vp-c-text-1) !important;
+}
+
+.dark p, .dark li, .dark span, .dark div {
+  color: var(--vp-c-text-2) !important;
+}
+
+.dark .VPNavBarTitle {
+  color: var(--vp-c-text-1) !important;
+}
+
+.dark .VPNavBarMenu a {
+  color: var(--vp-c-text-2) !important;
+}
+
+.dark .VPSidebarItem .text {
+  color: var(--vp-c-text-2) !important;
+}
+
+.dark .VPDocFooter {
+  border-top-color: var(--vp-c-divider) !important;
+}
+
+.dark .VPDocFooter .prev .title,
+.dark .VPDocFooter .next .title {
+  color: var(--vp-c-text-1) !important;
+}
+
+.dark .VPDocFooter .prev .desc,
+.dark .VPDocFooter .next .desc {
+  color: var(--vp-c-text-2) !important;
+}
+
+/* 暗色主题代码块 */
+.dark .language-css::before,
+.dark .language-html::before,
+.dark .language-javascript::before {
+  color: #8b949e !important;
+}
+
+/* 暗色主题自定义滚动条 */
+.dark ::-webkit-scrollbar-track {
+  background: #21262d;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+/* 交互式演示区域样式 */
+.demo-container {
+  background: #1a1a1a;
+  border-radius: 1rem;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.demo-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: #2d2d2d;
+  border-radius: 1rem 1rem 0 0;
+  border-bottom: 1px solid #404040;
+}
+
+.demo-container::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: 20px 0 #ffbd2e, 40px 0 #28ca42;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 1rem 2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+}
+
+/* 加载动画 */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 统计数字动画 */
+.count-up {
+  font-size: 3rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 滚动指示器 */
+.scroll-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+  z-index: 9999;
+  transform-origin: left;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+/* ========== 亮色模式卡片优化 ========== */
+/* 基础卡片样式优化 */
+.VPContent .step-card,
+.VPContent .usage-card,
+.VPContent .operation-item,
+.VPContent .feature-card,
+.VPContent .config-item,
+.VPContent .help-card,
+.VPContent .requirement-card,
+.VPContent .start-card,
+.VPContent .faq-item {
+  background: #ffffff !important;
+  border: 1px solid rgba(229, 231, 235, 0.8) !important;
+  color: #1f2937 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+.VPContent .step-card h3,
+.VPContent .usage-card h3,
+.VPContent .operation-item h4,
+.VPContent .feature-card h3,
+.VPContent .config-item h4,
+.VPContent .help-card h4,
+.VPContent .requirement-card h3,
+.VPContent .start-card h3,
+.VPContent .faq-item h4 {
+  color: #1f2937 !important;
+}
+
+.VPContent .step-card p,
+.VPContent .usage-card p,
+.VPContent .operation-item p,
+.VPContent .feature-card p,
+.VPContent .config-item p,
+.VPContent .help-card p,
+.VPContent .requirement-card p,
+.VPContent .start-card p,
+.VPContent .faq-item p {
+  color: #4b5563 !important;
+}
+
+.VPContent .step-card li,
+.VPContent .usage-card li,
+.VPContent .operation-item li,
+.VPContent .feature-card li,
+.VPContent .config-item li,
+.VPContent .help-card li,
+.VPContent .requirement-card li,
+.VPContent .start-card li,
+.VPContent .faq-item li {
+  color: #6b7280 !important;
+}
+
+/* 特殊背景区域优化 */
+.VPContent .feature-section {
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.8), rgba(224, 242, 254, 0.6)) !important;
+  color: #1f2937 !important;
+}
+
+.VPContent .config-section {
+  background: rgba(249, 250, 251, 0.8) !important;
+  color: #1f2937 !important;
+}
+
+.VPContent .troubleshooting-section {
+  background: rgba(254, 243, 199, 0.9) !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+  color: #92400e !important;
+}
+
+.VPContent .support-section {
+  background: linear-gradient(135deg, rgba(240, 253, 244, 0.9), rgba(220, 252, 231, 0.7)) !important;
+  border-color: rgba(22, 163, 74, 0.3) !important;
+  color: #166534 !important;
+}
+
+.VPContent .next-steps {
+  background: linear-gradient(135deg, rgba(237, 233, 254, 0.9), rgba(221, 214, 254, 0.7)) !important;
+  color: #5b21b6 !important;
+}
+
+/* ========== 暗色模式全面优化 ========== */
+.dark {
+  --vp-c-text-1: rgba(255, 255, 255, 0.98) !important;
+  --vp-c-text-2: rgba(240, 240, 240, 0.92) !important;
+  --vp-c-text-3: rgba(220, 220, 220, 0.85) !important;
+  --vp-c-text-code: #f1f5f9 !important;
+  --vp-c-bg: #0f172a !important;
+  --vp-c-bg-alt: #1e293b !important;
+  --vp-c-bg-elv: #334155 !important;
+  --vp-c-bg-soft: #1e293b !important;
+}
+
+/* 暗色模式卡片背景和文字优化 - 最高优先级 */
+.dark .VPContent .step-card,
+.dark .VPContent .usage-card,
+.dark .VPContent .operation-item,
+.dark .VPContent .feature-card,
+.dark .VPContent .config-item,
+.dark .VPContent .help-card,
+.dark .VPContent .requirement-card,
+.dark .VPContent .start-card,
+.dark .VPContent .faq-item {
+  background: #0f172a !important;
+  border: 2px solid rgba(100, 116, 139, 0.8) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark .VPContent .step-card:hover,
+.dark .VPContent .usage-card:hover,
+.dark .VPContent .operation-item:hover,
+.dark .VPContent .feature-card:hover,
+.dark .VPContent .config-item:hover,
+.dark .VPContent .help-card:hover,
+.dark .VPContent .requirement-card:hover,
+.dark .VPContent .start-card:hover,
+.dark .VPContent .faq-item:hover {
+  background: #1e293b !important;
+  border-color: rgba(148, 163, 184, 0.9) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 暗色模式标题优化 - 确保最高对比度 */
+.dark .VPContent .step-card h1,
+.dark .VPContent .step-card h2,
+.dark .VPContent .step-card h3,
+.dark .VPContent .step-card h4,
+.dark .VPContent .step-card h5,
+.dark .VPContent .step-card h6,
+.dark .VPContent .usage-card h1,
+.dark .VPContent .usage-card h2,
+.dark .VPContent .usage-card h3,
+.dark .VPContent .usage-card h4,
+.dark .VPContent .usage-card h5,
+.dark .VPContent .usage-card h6,
+.dark .VPContent .operation-item h1,
+.dark .VPContent .operation-item h2,
+.dark .VPContent .operation-item h3,
+.dark .VPContent .operation-item h4,
+.dark .VPContent .operation-item h5,
+.dark .VPContent .operation-item h6,
+.dark .VPContent .feature-card h1,
+.dark .VPContent .feature-card h2,
+.dark .VPContent .feature-card h3,
+.dark .VPContent .feature-card h4,
+.dark .VPContent .feature-card h5,
+.dark .VPContent .feature-card h6,
+.dark .VPContent .config-item h1,
+.dark .VPContent .config-item h2,
+.dark .VPContent .config-item h3,
+.dark .VPContent .config-item h4,
+.dark .VPContent .config-item h5,
+.dark .VPContent .config-item h6,
+.dark .VPContent .help-card h1,
+.dark .VPContent .help-card h2,
+.dark .VPContent .help-card h3,
+.dark .VPContent .help-card h4,
+.dark .VPContent .help-card h5,
+.dark .VPContent .help-card h6,
+.dark .VPContent .requirement-card h1,
+.dark .VPContent .requirement-card h2,
+.dark .VPContent .requirement-card h3,
+.dark .VPContent .requirement-card h4,
+.dark .VPContent .requirement-card h5,
+.dark .VPContent .requirement-card h6,
+.dark .VPContent .start-card h1,
+.dark .VPContent .start-card h2,
+.dark .VPContent .start-card h3,
+.dark .VPContent .start-card h4,
+.dark .VPContent .start-card h5,
+.dark .VPContent .start-card h6,
+.dark .VPContent .faq-item h1,
+.dark .VPContent .faq-item h2,
+.dark .VPContent .faq-item h3,
+.dark .VPContent .faq-item h4,
+.dark .VPContent .faq-item h5,
+.dark .VPContent .faq-item h6,
+.dark .VPContent h1,
+.dark .VPContent h2,
+.dark .VPContent h3,
+.dark .VPContent h4,
+.dark .VPContent h5,
+.dark .VPContent h6 {
+  color: #ffffff;
+}
+
+/* 暗色模式段落和列表优化 - 确保高对比度 */
+.dark .VPContent .step-card p,
+.dark .VPContent .usage-card p,
+.dark .VPContent .operation-item p,
+.dark .VPContent .feature-card p,
+.dark .VPContent .config-item p,
+.dark .VPContent .help-card p,
+.dark .VPContent .requirement-card p,
+.dark .VPContent .start-card p,
+.dark .VPContent .faq-item p,
+.dark .VPContent p {
+  color: rgba(248, 250, 252, 0.95);
+}
+
+.dark .VPContent .step-card li,
+.dark .VPContent .usage-card li,
+.dark .VPContent .operation-item li,
+.dark .VPContent .feature-card li,
+.dark .VPContent .config-item li,
+.dark .VPContent .help-card li,
+.dark .VPContent .requirement-card li,
+.dark .VPContent .start-card li,
+.dark .VPContent .faq-item li,
+.dark .VPContent li {
+  color: rgba(241, 245, 249, 0.92);
+}
+
+/* 暗色模式特殊背景区域优化 - 更强对比度 */
+.dark .VPContent .feature-section {
+  background: linear-gradient(135deg, rgba(3, 7, 18, 0.98), rgba(15, 23, 42, 0.95)) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(100, 116, 139, 0.5) !important;
+}
+
+.dark .VPContent .config-section {
+  background: rgba(15, 23, 42, 0.98) !important;
+  border: 2px solid rgba(100, 116, 139, 0.7) !important;
+  color: #ffffff !important;
+}
+
+.dark .VPContent .troubleshooting-section {
+  background: rgba(45, 12, 0, 0.95) !important;
+  border: 2px solid rgba(180, 83, 9, 0.8) !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+.dark .VPContent .support-section {
+  background: linear-gradient(135deg, rgba(1, 40, 30, 0.98), rgba(6, 78, 59, 0.95)) !important;
+  border: 2px solid rgba(34, 197, 94, 0.6) !important;
+  color: #ffffff !important;
+}
+
+.dark .VPContent .next-steps {
+  background: linear-gradient(135deg, rgba(30, 17, 75, 0.98), rgba(45, 27, 105, 0.95)) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(139, 92, 246, 0.5) !important;
+}
+
+/* 暗色模式问题区域特殊优化 - 更亮的文字 */
+.dark .VPContent .problem-item h4 {
+  color: #fbbf24 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+.dark .VPContent .problem-item li,
+.dark .VPContent .problem-item p {
+  color: rgba(252, 211, 77, 0.95) !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6) !important;
+}
+
+.dark .VPContent .support-item h4 {
+  color: #10b981 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+.dark .VPContent .support-item li,
+.dark .VPContent .support-item p {
+  color: rgba(52, 211, 153, 0.95) !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark .VPContent .step-item strong {
+  color: #c084fc !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* 暗色模式代码块和内联代码优化 */
+.dark .VPContent .code-example,
+.dark .VPContent .debug-tools {
+  background: rgba(0, 0, 0, 0.8) !important;
+  border: 2px solid rgba(75, 85, 99, 0.8) !important;
+  color: #f8fafc !important;
+}
+
+.dark .VPContent code {
+  background: rgba(55, 65, 81, 0.9) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(156, 163, 175, 0.6) !important;
+}
+
+/* 暗色模式表格优化 */
+.dark .VPContent table {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 2px solid rgba(100, 116, 139, 0.7) !important;
+}
+
+.dark .VPContent thead {
+  background: rgba(30, 41, 59, 0.95) !important;
+}
+
+.dark .VPContent th {
+  color: #ffffff !important;
+  border-color: rgba(148, 163, 184, 0.8) !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark .VPContent td {
+  color: rgba(248, 250, 252, 0.95) !important;
+  border-color: rgba(100, 116, 139, 0.7) !important;
+}
+
+.dark .VPContent tbody tr:hover {
+  background: rgba(51, 65, 85, 0.8) !important;
+}
+
+/* 全局文本和链接优化 - 最高对比度 */
+.dark .VPContent span,
+.dark .VPContent div {
+  color: rgba(241, 245, 249, 0.9) !important;
+}
+
+.dark .VPContent a {
+  color: rgba(147, 197, 253, 1) !important;
+  text-decoration: underline !important;
+}
+
+.dark .VPContent a:hover {
+  color: rgba(191, 219, 254, 1) !important;
+}
+
+/* 确保所有自定义元素在暗色模式下可读 */
+.dark .VPContent .element-tag,
+.dark .VPContent .suggestion,
+.dark .VPContent .class-name {
+  background: rgba(37, 99, 235, 0.3) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(59, 130, 246, 0.6) !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 优化特色卡片在暗色模式下的显示 */
+.dark .feature-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.95)) !important;
+  border: 2px solid rgba(100, 116, 139, 0.8) !important;
+  color: #ffffff !important;
+}
+
+.dark .feature-card h3 {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+.dark .feature-card p {
+  color: rgba(248, 250, 252, 0.95) !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 确保按钮在所有模式下都有足够的对比度 */
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.dark .btn-primary {
+  background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+  color: white !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 额外的暗色模式强化 - 覆盖任何可能的冲突 */
+.dark * {
+  border-color: rgba(100, 116, 139, 0.3) !important;
+}
+
+.dark .VPContent .step-card *,
+.dark .VPContent .usage-card *,
+.dark .VPContent .operation-item *,
+.dark .VPContent .feature-card *,
+.dark .VPContent .config-item *,
+.dark .VPContent .help-card *,
+.dark .VPContent .requirement-card *,
+.dark .VPContent .start-card *,
+.dark .VPContent .faq-item * {
+  color: inherit !important;
+}
+
+/* 特殊元素的直接子元素 */
+.dark .VPContent [class*="card"] > *,
+.dark .VPContent [class*="item"] > *,
+.dark .VPContent [class*="section"] > * {
+  color: rgba(248, 250, 252, 0.95) !important;
+}
+
+.dark .VPContent [class*="card"] > h1,
+.dark .VPContent [class*="card"] > h2,
+.dark .VPContent [class*="card"] > h3,
+.dark .VPContent [class*="card"] > h4,
+.dark .VPContent [class*="card"] > h5,
+.dark .VPContent [class*="card"] > h6,
+.dark .VPContent [class*="item"] > h1,
+.dark .VPContent [class*="item"] > h2,
+.dark .VPContent [class*="item"] > h3,
+.dark .VPContent [class*="item"] > h4,
+.dark .VPContent [class*="item"] > h5,
+.dark .VPContent [class*="item"] > h6 {
+  color: #ffffff !important;
+}
+
+.dark .feature-description h3 {
+  color: #000!important;
+}
+
+.dark .feature-description p {
+  color: #000!important;
+}
+.dark .feature-description ul li {
+  color: #000!important;
+}
+.dark .editor-features .feature-item h4 {
+  color: #000!important;
+}
+.dark .editor-features .feature-item p {
+  color: #000!important;
+}
+
+.dark .preview-container .mobile-card {
+  color: #000!important;
+}
+.dark .history-showcase .history-content h4 {
+  color: #000!important;
+}
+
+.dark .history-showcase .history-content h4 {
+  color: #000!important;
+}
+
+.dark .history-showcase .history-content span {
+  color: #000!important;
+}
+
+.demo-showcase .demo-description h4 {
+  color: #000!important;
+}
+
+.demo-showcase .demo-description ul li {
+  color: #000!important;
+}
+
+.dark .demo-showcase .demo-description h4 {
+  color: #fff!important;
+}
+
+.dark .demo-showcase .demo-description ul li {
+  color: #fff!important;
+}
+
+.dark .stats-section .stat-item .stat-label {
+  color: #fff!important;
+}
+
+.stats-section .stat-item .stat-label {
+  color: #000!important;
+}
+
+.stats-section .stat-item .stat-description {
+  color: #000!important;
+}
+
+.dark .stats-section .stat-item .stat-description {
+  color: #fff!important;
+}
+
+.dark .tech-features .tech-category h3 {
+  color: #fff!important;
+}
+
+.tech-features .tech-category h3 {
+  color: #000!important;
+}
+
+.dark .tech-features .tech-category .tech-item {
+  color: #fff!important;
+}
+
+.tech-features .tech-category .tech-item {
+  color: #000!important;
+}
+
+.dark .tech-features .tech-category .tech-item {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark .tech-category {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.tech-category {
+  border: 1px solid rgba(54, 53, 53, 0.1) !important;
+}
+
+.tech-features .tech-category .tech-item {
+  background: rgba(82, 80, 80, 0.08) !important;
+}

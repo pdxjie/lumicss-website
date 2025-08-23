@@ -1,0 +1,25 @@
+{
+  "name": "lumicss-website",
+  "version": "1.0.0",
+  "description": "LumiCSS - Modern CSS Visual Editor Website",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "serve": "vitepress serve docs"
+  },
+  "keywords": ["css", "tailwindcss", "visual-editor", "chrome-extension", "web-development"],
+  "author": "LumiCSS Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.16",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.19"
+  }
+}
