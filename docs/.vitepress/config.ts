@@ -45,7 +45,7 @@ export default defineConfig({
       { text: '使用文档', link: '/docs' }
     ],
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/lumicss/lumicss' }
+      { icon: 'github', link: 'https://github.com/pdxjie/lumicss-website' }
     ],
 
     footer: {
@@ -58,7 +58,7 @@ export default defineConfig({
     },
 
     editLink: {
-      pattern: 'https://github.com/lumicss/lumicss/edit/main/docs/:path',
+      pattern: 'https://github.com/pdxjie/lumicss-website',
       text: 'Edit this page on GitHub'
     }
   },
