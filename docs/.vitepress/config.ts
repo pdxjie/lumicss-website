@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   title: 'LumiCSS',
   description: 'Modern CSS Visual Editor - 现代化的 CSS 可视化编辑助手',
-  base: '/',
+  base: '/lumicss-website/',
   lang: 'zh-CN',
   
   head: [
