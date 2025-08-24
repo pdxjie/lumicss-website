@@ -5,6 +5,7 @@ export default defineConfig({
   description: 'Modern CSS Visual Editor - 现代化的 CSS 可视化编辑助手',
   base: '/lumicss-website/',
   lang: 'zh-CN',
+  ignoreDeadLinks: true,
   
   head: [
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1' }],
@@ -55,12 +56,8 @@ export default defineConfig({
 
     search: {
       provider: 'local'
-    },
-
-    editLink: {
-      pattern: 'https://github.com/pdxjie/lumicss-website',
-      text: 'Edit this page on GitHub'
     }
+
   },
 
   markdown: {

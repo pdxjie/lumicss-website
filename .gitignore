@@ -93,7 +93,6 @@ docs/.vitepress/cache/
 # public
 
 # vuepress build output
-.vuepress/dist
 
 # vuepress v2.x temp and cache directory
 .temp
@@ -102,8 +101,6 @@ docs/.vitepress/cache/
 # Sveltekit cache directory
 .svelte-kit/
 
-# vitepress build output
-**/.vitepress/dist
 
 # vitepress cache directory
 **/.vitepress/cache
